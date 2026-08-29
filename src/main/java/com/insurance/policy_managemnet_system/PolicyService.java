@@ -18,7 +18,6 @@ public class PolicyService {
     }
 
     public Policy getPolicyById(Long id) {
-        policyRepository.findById(id);
-        return policy;
+        return policyRepository.findById(id).orElseThrow(NullPointerException::new);
     }
 }
